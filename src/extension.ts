@@ -51,10 +51,15 @@ export function activate(context: vscode.ExtensionContext): void {
         { modal: true, detail },
         ...(ice ? [dismiss] : [startIce, dismiss]),
       );
-      if (!disposed) {
-        const next = acknowledgeTimer(timer);
-        await save(choice === startIce ? startTimer(next, 'ice', Date.now()) : next);
+      if (disposed) return;
+      const current = context.globalState.get<TimerState>(storageKey);
+      if (current?.phase !== 'running' || current.kind !== timer.kind || current.endsAt !== timer.endsAt) {
+        state = current;
+        refresh();
+        return;
       }
+      const next = acknowledgeTimer(timer);
+      await save(choice === startIce ? startTimer(next, 'ice', Date.now()) : next);
     } finally {
       alertOpen = false;
     }
