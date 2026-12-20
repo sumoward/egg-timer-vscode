@@ -1,0 +1,51 @@
+{
+  "name": "egg-timer-vscode",
+  "displayName": "egg, exactly.",
+  "description": "A little egg timer for a better breakfast, right in VS Code.",
+  "version": "1.0.0",
+  "publisher": "sumoward",
+  "license": "MIT",
+  "icon": "assets/egg.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumoward/egg-timer-vscode.git"
+  },
+  "engines": { "vscode": "^1.105.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "eggExactly.choose", "title": "Choose a Timer", "category": "egg, exactly." },
+      { "command": "eggExactly.startSoft", "title": "Start Soft Egg (6 min)", "category": "egg, exactly." },
+      { "command": "eggExactly.startMedium", "title": "Start Medium Egg (8 min)", "category": "egg, exactly." },
+      { "command": "eggExactly.startHard", "title": "Start Hard Egg (11 min)", "category": "egg, exactly." },
+      { "command": "eggExactly.startIceBath", "title": "Start Ice Bath (2 min)", "category": "egg, exactly." },
+      { "command": "eggExactly.cancel", "title": "Cancel Timer", "category": "egg, exactly." }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "lint": "eslint .",
+    "test": "vitest run --dir test",
+    "test:integration": "node out/test/run-integration.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.105.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.0",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^3.2.0"
+  }
+}
